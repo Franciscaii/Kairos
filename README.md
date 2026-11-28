@@ -20,7 +20,7 @@
 
 ## Video
 
-[▶ Ver Kairós en YouTube](https://youtube.com/shorts/d6-wbkuutEc)
+Mira la app funcionando en el celular: [▶ Ver Kairós en YouTube](https://youtube.com/shorts/d6-wbkuutEc)
 
 ---
 
