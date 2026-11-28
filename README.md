@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/src/main/res/drawable-nodpi/lupa_neon.png" alt="Icono de Kairós" width="112" height="112">
+  <img src="docs/icono-kairos.svg" alt="Icono de Kairós" width="112" height="112">
 </p>
 
 <h1 align="center">Kairós</h1>
@@ -15,6 +15,14 @@
   <img src="https://img.shields.io/badge/Idiomas-Espa%C3%B1ol%20%7C%20English-007DA5" alt="Idiomas Español e inglés">
   <img src="https://img.shields.io/badge/Dise%C3%B1ada%20para-Galaxy%20A24-1858AA" alt="Diseñada para Samsung Galaxy A24">
 </p>
+
+---
+
+## Descargar
+
+[⬇ Descargar Kairós 1.10 para Android](https://github.com/Franciscaii/Kairos/releases/download/v1.10/Kairos.apk)
+
+Requiere Android 13 o posterior. Si ya tienes Kairós instalado, elige **Actualizar** para conservar tus productos e historial.
 
 ---
 
@@ -61,7 +69,7 @@ flowchart LR
 | --- | --- |
 | **Java 17 y Android SDK** | Interfaz nativa en `MainActivity` y gráfico en `PriceHistoryChart`. |
 | **Android WebView** | Búsqueda y navegación en la app. `BrowserPricePage` recupera datos de ciertas fichas renderizadas. |
-| **HTTPS y JSON** | `PriceReader` consulta fichas públicas y `StorePages` aplica reglas específicas por tienda. Scrapling sirvió de referencia para el enfoque de extracción HTML y la implementación es nativa. |
+| **HTTPS y JSON** | `PriceReader` consulta fichas públicas y `StorePages` aplica reglas específicas por tienda. |
 | **SQLite** | `PriceStore` guarda productos, precios iniciales, lecturas y rebajas en el dispositivo. |
 | **JobScheduler y notificaciones de Android** | `PriceJob` programa las revisiones y emite los avisos. |
 | **Gradle Kotlin DSL y Android Gradle Plugin** | Configuración del módulo Android. El script de PowerShell permite compilar y firmar en Windows. |
@@ -116,3 +124,7 @@ powershell -ExecutionPolicy Bypass -File .\compilar-apk.ps1
 - Usa la **ficha pública de la variante exacta**. La disponibilidad, la región, el inicio de sesión o las restricciones de la tienda pueden afectar la lectura.
 - Si Kairós no puede verificar el precio, conserva el último valor registrado. Una consulta fallida no se convierte en una rebaja.
 - Las revisiones pueden ejecutarse con la pantalla apagada. Si usas **Forzar detención** en Android, vuelve a abrir Kairós para reanudarlas.
+
+## Créditos
+
+Gracias a **D4Vinci y a quienes contribuyen a Scrapling**, proyecto que sirvió como referencia para la extracción de datos de fichas HTML. Kairós implementa su propio lector nativo para Android. [Ver Scrapling](https://github.com/D4Vinci/Scrapling)
