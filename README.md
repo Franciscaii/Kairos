@@ -18,6 +18,12 @@
 
 ---
 
+## Video
+
+Mira la app funcionando en el celular: [▶ Ver Kairós en YouTube](https://youtube.com/shorts/d6-wbkuutEc)
+
+---
+
 ## Descargar
 
 [⬇ Descargar Kairós 1.10 para Android](https://github.com/Franciscaii/Kairos/releases/download/v1.10/Kairos.apk)
@@ -26,11 +32,6 @@ Requiere Android 13 o posterior. Si ya tienes Kairós instalado, elige **Actuali
 
 ---
 
-## Video
-
-Mira la app funcionando en el celular: [▶ Ver Kairós en YouTube](https://youtube.com/shorts/d6-wbkuutEc)
-
----
 
 ## Funciones
 
