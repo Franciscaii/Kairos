@@ -1,8 +1,28 @@
-# Kairós
+<p align="center">
+  <img src="app/src/main/res/drawable-nodpi/lupa_neon.png" alt="Icono de Kairós" width="112" height="112">
+</p>
 
-Kairós es una app Android para guardar productos de tiendas en línea, seguir su precio y recibir avisos de rebaja. Guarda los productos y su historial en el teléfono y consulta las fichas directamente desde el dispositivo.
+<h1 align="center">Kairós</h1>
 
-**Android 13 o posterior** · **Español e inglés** · **Pensada para el Samsung Galaxy A24**
+<p align="center">
+  Sigue el precio de tus productos y recibe un aviso cuando bajen.<br>
+  Kairós guarda tus productos y el historial en el teléfono.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/App%20Android-1.10-6339DB" alt="App Android 1.10">
+  <img src="https://img.shields.io/badge/Android-13%2B-138254" alt="Android 13 o posterior">
+  <img src="https://img.shields.io/badge/Idiomas-Espa%C3%B1ol%20%7C%20English-007DA5" alt="Idiomas Español e inglés">
+  <img src="https://img.shields.io/badge/Dise%C3%B1ada%20para-Galaxy%20A24-1858AA" alt="Diseñada para Samsung Galaxy A24">
+</p>
+
+---
+
+## Video
+
+[▶ Ver Kairós en YouTube](https://youtube.com/shorts/d6-wbkuutEc)
+
+---
 
 ## Funciones
 
