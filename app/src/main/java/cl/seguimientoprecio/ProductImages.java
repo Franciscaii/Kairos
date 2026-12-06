@@ -1,5 +1,6 @@
 package cl.seguimientoprecio;
 
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.util.LruCache;
@@ -13,20 +14,36 @@ final class ProductImages {
     private static final ExecutorService FETCH = Executors.newFixedThreadPool(2);
     private static final LruCache<String, Bitmap> CACHE = new LruCache<>(48);
 
-    static void load(String address, ImageView view) {
-        if (address.isEmpty()) return;
-        Bitmap cached = CACHE.get(address);
+    static void load(PriceStore.Product product, ImageView view) {
+        boolean missing = product.image().isEmpty();
+        if (missing && !StorePages.isMaicaoProduct(product.url())) return;
+        Bitmap cached = missing ? null : CACHE.get(product.image());
         if (cached != null) {
             view.setImageBitmap(cached);
             return;
         }
         var target = new java.lang.ref.WeakReference<>(view);
+        Context context = view.getContext().getApplicationContext();
         FETCH.execute(() -> {
             if (target.get() == null) return;
+            String address = product.image();
+            if (missing) {
+                try {
+                    address = PriceReader.readMaicaoImage(product.url());
+                } catch (IOException e) {
+                    return;
+                }
+            }
+            if (address.isEmpty()) return;
             Bitmap bitmap = CACHE.get(address);
             if (bitmap == null) bitmap = read(address);
             if (bitmap == null) return;
             CACHE.put(address, bitmap);
+            if (missing) {
+                try (PriceStore store = new PriceStore(context)) {
+                    store.saveMissingImage(product.id(), address);
+                }
+            }
             Bitmap result = bitmap;
             ImageView image = target.get();
             if (image != null) image.post(() -> image.setImageBitmap(result));

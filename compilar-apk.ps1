@@ -26,7 +26,7 @@ function Invoke-Checked($Executable, $Arguments) {
 
 Invoke-Checked "$tools/aapt2.exe" @('compile','--dir',"$source/res",'-o',"$out/resources.zip")
 $manifest = [IO.File]::ReadAllText("$source/AndroidManifest.xml").Replace('<manifest ',
-    '<manifest package="cl.seguimientoprecio" android:versionCode="11" android:versionName="1.10" ')
+    '<manifest package="cl.seguimientoprecio" android:versionCode="13" android:versionName="1.12" ')
 [IO.File]::WriteAllText("$out/AndroidManifest.xml", $manifest)
 Invoke-Checked "$tools/aapt2.exe" @('link','-I',$platform,'--manifest',"$out/AndroidManifest.xml",
     '--min-sdk-version','33','--target-sdk-version','35','--java',"$out/generated",'-o',"$out/resources.apk","$out/resources.zip")

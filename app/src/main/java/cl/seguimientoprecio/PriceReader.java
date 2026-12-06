@@ -89,6 +89,21 @@ final class PriceReader {
     }
 
     static Quote read(String input) throws IOException {
+        return readPage(input, PriceReader::parse);
+    }
+
+    static String readMaicaoImage(String input) throws IOException {
+        if (!StorePages.isMaicaoProduct(input)) return "";
+        String key = productKey(input);
+        return readPage(input, (html, address) -> key.equals(productKey(address))
+            ? StorePages.maicaoImage(html, address) : "");
+    }
+
+    private interface PageReader<T> {
+        T parse(String html, String address) throws IOException;
+    }
+
+    private static <T> T readPage(String input, PageReader<T> reader) throws IOException {
         String address = normalize(input);
         for (int redirects = 0; redirects <= 5; redirects++) {
             URL url = URI.create(address).toURL();
@@ -123,7 +138,7 @@ final class PriceReader {
                             throw new IOException("La página tardó demasiado o es demasiado grande.");
                         data.write(buffer, 0, count);
                     }
-                    return parse(new String(data.toByteArray(), StandardCharsets.UTF_8), address);
+                    return reader.parse(new String(data.toByteArray(), StandardCharsets.UTF_8), address);
                 }
             } finally {
                 connection.disconnect();
@@ -137,6 +152,9 @@ final class PriceReader {
     }
 
     static Quote parse(String html, String address, String displayedInternetPrice) throws IOException {
+        Quote maicao = StorePages.maicaoQuote(html, address);
+        if (maicao != null) return maicao;
+
         List<JSONObject> products = new ArrayList<>();
         Map<String, JSONObject> references = new HashMap<>();
         Matcher scripts = SCRIPTS.matcher(html);
@@ -391,7 +409,7 @@ final class PriceReader {
         return value instanceof String address ? address : "";
     }
 
-    private static String resolveImage(String address, String image) {
+    static String resolveImage(String address, String image) {
         if (image.isBlank()) return "";
         try {
             return normalize(URI.create(address).resolve(image).toString());

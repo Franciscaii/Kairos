@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/App%20Android-1.10-6339DB" alt="App Android 1.10">
+  <img src="https://img.shields.io/badge/App%20Android-1.12-6339DB" alt="App Android 1.12">
   <img src="https://img.shields.io/badge/Android-13%2B-138254" alt="Android 13 o posterior">
   <img src="https://img.shields.io/badge/Idiomas-Espa%C3%B1ol%20%7C%20English-007DA5" alt="Idiomas Español e inglés">
   <img src="https://img.shields.io/badge/Dise%C3%B1ada%20para-Galaxy%20A24-1858AA" alt="Diseñada para Samsung Galaxy A24">
@@ -26,9 +26,14 @@ Mira la app funcionando en el celular: [▶ Ver Kairós en YouTube](https://yout
 
 ## Descargar
 
-[⬇ Descargar Kairós 1.10 para Android](https://github.com/Franciscaii/Kairos/releases/download/v1.10/Kairos.apk)
+[⬇ Descargar Kairós 1.12 para Android](https://github.com/Franciscaii/Kairos/releases/download/v1.12/Kairos.apk)
 
 Requiere Android 13 o posterior. Si ya tienes Kairós instalado, elige **Actualizar** para conservar tus productos e historial.
+
+### Novedades de Kairós 1.12
+
+- **Maicao.** Guarda el precio público en línea y muestra la foto de la ficha.
+- **Productos ya guardados.** Al abrir **Seguimiento**, Kairós busca las fotos pendientes de Maicao. La búsqueda de fotos es independiente de la revisión de precios.
 
 ---
 
@@ -71,6 +76,7 @@ flowchart LR
 | **Java 17 y Android SDK** | Interfaz nativa en `MainActivity` y gráfico en `PriceHistoryChart`. |
 | **Android WebView** | Búsqueda y navegación en la app. `BrowserPricePage` recupera datos de ciertas fichas renderizadas. |
 | **HTTPS y JSON** | `PriceReader` consulta fichas públicas y `StorePages` aplica reglas específicas por tienda. |
+| **Fotos de productos** | `ProductImages` descarga imágenes por HTTPS y conserva una caché en memoria. |
 | **SQLite** | `PriceStore` guarda productos, precios iniciales, lecturas y rebajas en el dispositivo. |
 | **JobScheduler y notificaciones de Android** | `PriceJob` programa las revisiones y emite los avisos. |
 | **Gradle Kotlin DSL y Android Gradle Plugin** | Configuración del módulo Android. El script de PowerShell permite compilar y firmar en Windows. |

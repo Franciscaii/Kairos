@@ -115,6 +115,12 @@ final class PriceStore extends SQLiteOpenHelper {
         db.insertOrThrow("reading", null, row);
     }
 
+    void saveMissingImage(long id, String image) {
+        ContentValues row = new ContentValues();
+        row.put("image", image);
+        getWritableDatabase().update("product", row, "id=? AND image=''", args(id));
+    }
+
     void error(long id, String message) {
         ContentValues row = new ContentValues();
         row.put("error", message);

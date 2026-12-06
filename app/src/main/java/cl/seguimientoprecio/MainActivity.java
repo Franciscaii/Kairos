@@ -913,7 +913,7 @@ public final class MainActivity extends Activity {
         photo.setClipToOutline(true);
         photo.setImageResource(android.R.drawable.ic_menu_gallery);
         photo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        ProductImages.load(product.image(), photo);
+        ProductImages.load(product, photo);
         return photo;
     }
 
