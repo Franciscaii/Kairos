@@ -26,27 +26,11 @@ Mira la app funcionando en el celular: [▶ Ver Kairós en YouTube](https://yout
 
 ## Descargar APK
 
-[⬇ Descargar Kairós 1.12 para Android](https://github.com/Franciscaii/Kairos/releases/download/v1.12/Kairos.apk)
+[⬇ Descargar Kairós **1.17** para Android](https://github.com/Franciscaii/Kairos/releases/download/v1.17/Kairos.apk)
 
 Requiere Android 13 o posterior. Si ya tienes Kairós instalado, elige **Actualizar** para conservar tus productos e historial.
 
-Para probar la versión 1.17, sigue los pasos de [compilación](#instalación-y-compilación).
-
-### Novedades de Kairós 1.17
-
-| Pantalla | Cambio |
-| --- | --- |
-| **Seguimiento** | Toca la foto o la información del producto para abrir su ficha en la tienda dentro de Kairós. |
-| **Historial** | La tarjeta **Inicial** muestra el precio registrado al guardar el producto y su fecha en formato `dd/mm/aa`. |
-| **Enlace del producto** | El historial muestra la URL en una línea. Toca el icono de copiar para guardar el enlace completo en el portapapeles. |
-
-### Novedades de la APK publicada 1.12
-
-- **Maicao.** Guarda el precio público en línea y muestra la foto de la ficha.
-- **Productos ya guardados.** Al abrir **Seguimiento**, Kairós busca las fotos pendientes de Maicao. La búsqueda de fotos es independiente de la revisión de precios.
-
 ---
-
 
 ## Funciones
 
@@ -55,7 +39,10 @@ Para probar la versión 1.17, sigue los pasos de [compilación](#instalación-y-
 | **⚙️ Ajustes** | Abrir la configuración de notificaciones de Android, cambiar el idioma y combinar cinco paletas con los modos Claro, Oscuro o Auto. |
 | **Seguimiento** | Añadir productos por enlace HTTPS, filtrar por **Todos** o **Rebajas**, tocar la ficha para abrir la tienda, ver el historial o eliminar un producto con confirmación. |
 | **🔍 Buscar** | Usar Google dentro de la app y guardar el producto de la ficha abierta con el botón **+**, que puedes arrastrar. |
-| **Historial** | Consultar el precio inicial y el gráfico por semana, mes o año, con precio mínimo, máximo y promedio del período. También puedes copiar la URL del producto. Toca un punto del gráfico para ver esa lectura. |
+| **Historial** | Consultar la tarjeta **Inicial** con el precio y la fecha del primer registro (`dd/mm/aa`). Ver el gráfico por semana, mes o año, con el mínimo, el máximo y el promedio del período. Toca un punto del gráfico para ver esa lectura. |
+| **Enlace del producto** | Consultar la URL en una sola línea dentro del historial y tocar el icono para copiarla completa al portapapeles. |
+| **Fotos de productos** | Ver las fotos disponibles. Al abrir **Seguimiento**, Kairós busca las fotos pendientes de productos de Maicao, de forma independiente a la revisión de precios. |
+| **Alertas de precio** | Recibir una notificación cuando el precio baja respecto de la última lectura y queda por debajo del inicial. |
 
 ## Cómo funciona
 
@@ -74,7 +61,7 @@ flowchart LR
 | Regla | Comportamiento |
 | --- | --- |
 | **Precio inicial** | Al guardar el producto, Kairós registra el precio detectado y lo conserva como referencia. |
-| **Precio de tienda** | Lee JSON-LD, metadatos y formatos específicos de algunas tiendas. Cuando puede identificarlo, prioriza el **precio Internet sin tarjeta**. Puede leer ciertas fichas que cargan el precio con JavaScript. |
+| **Precio de tienda** | En Maicao toma el precio público en línea. Lee JSON-LD, metadatos y formatos específicos de algunas tiendas. Cuando puede identificarlo, prioriza el **precio Internet sin tarjeta**. Puede leer ciertas fichas que cargan el precio con JavaScript. |
 | **Revisión automática** | Android programa un ciclo aproximadamente cada **6 horas**, sujeto a la conexión y a las restricciones del sistema. Kairós omite los productos que ya tienen una lectura válida del día, según `America/Santiago`. Si una consulta falla, vuelve a intentarla en otro ciclo. |
 | **Aviso de rebaja** | Se genera cuando el precio baja respecto de la última lectura y queda por debajo del inicial. El porcentaje se calcula como `(precio inicial − precio actual) ÷ precio inicial × 100`. |
 | **Enlaces y variantes** | Descarta parámetros publicitarios conocidos al detectar duplicados y conserva los que pueden identificar la variante. |
