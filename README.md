@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/App%20Android-1.12-6339DB" alt="App Android 1.12">
+  <img src="https://img.shields.io/badge/C%C3%B3digo%20Android-1.17-6339DB" alt="Código Android 1.17">
   <img src="https://img.shields.io/badge/Android-13%2B-138254" alt="Android 13 o posterior">
   <img src="https://img.shields.io/badge/Idiomas-Espa%C3%B1ol%20%7C%20English-007DA5" alt="Idiomas Español e inglés">
   <img src="https://img.shields.io/badge/Dise%C3%B1ada%20para-Galaxy%20A24-1858AA" alt="Diseñada para Samsung Galaxy A24">
@@ -24,13 +24,23 @@ Mira la app funcionando en el celular: [▶ Ver Kairós en YouTube](https://yout
 
 ---
 
-## Descargar
+## Descargar APK
 
 [⬇ Descargar Kairós 1.12 para Android](https://github.com/Franciscaii/Kairos/releases/download/v1.12/Kairos.apk)
 
 Requiere Android 13 o posterior. Si ya tienes Kairós instalado, elige **Actualizar** para conservar tus productos e historial.
 
-### Novedades de Kairós 1.12
+Para probar la versión 1.17, sigue los pasos de [compilación](#instalación-y-compilación).
+
+### Novedades de Kairós 1.17
+
+| Pantalla | Cambio |
+| --- | --- |
+| **Seguimiento** | Toca la foto o la información del producto para abrir su ficha en la tienda dentro de Kairós. |
+| **Historial** | La tarjeta **Inicial** muestra el precio registrado al guardar el producto y su fecha en formato `dd/mm/aa`. |
+| **Enlace del producto** | El historial muestra la URL en una línea. Toca el icono de copiar para guardar el enlace completo en el portapapeles. |
+
+### Novedades de la APK publicada 1.12
 
 - **Maicao.** Guarda el precio público en línea y muestra la foto de la ficha.
 - **Productos ya guardados.** Al abrir **Seguimiento**, Kairós busca las fotos pendientes de Maicao. La búsqueda de fotos es independiente de la revisión de precios.
@@ -43,9 +53,9 @@ Requiere Android 13 o posterior. Si ya tienes Kairós instalado, elige **Actuali
 | Pantalla | Qué puedes hacer |
 | --- | --- |
 | **⚙️ Ajustes** | Abrir la configuración de notificaciones de Android, cambiar el idioma y combinar cinco paletas con los modos Claro, Oscuro o Auto. |
-| **Seguimiento** | Añadir productos por enlace HTTPS, filtrar por **Todos** o **Rebajas**, abrir la tienda, ver el historial o eliminar un producto con confirmación. |
+| **Seguimiento** | Añadir productos por enlace HTTPS, filtrar por **Todos** o **Rebajas**, tocar la ficha para abrir la tienda, ver el historial o eliminar un producto con confirmación. |
 | **🔍 Buscar** | Usar Google dentro de la app y guardar el producto de la ficha abierta con el botón **+**, que puedes arrastrar. |
-| **Historial** | Consultar el precio inicial y el gráfico por semana, mes o año, con precio mínimo, máximo y promedio del período. Toca un punto del gráfico para ver esa lectura. |
+| **Historial** | Consultar el precio inicial y el gráfico por semana, mes o año, con precio mínimo, máximo y promedio del período. También puedes copiar la URL del producto. Toca un punto del gráfico para ver esa lectura. |
 
 ## Cómo funciona
 

@@ -6,8 +6,8 @@ android {
         applicationId = "cl.seguimientoprecio"
         minSdk = 33
         targetSdk = 35
-        versionCode = 13
-        versionName = "1.12"
+        versionCode = 18
+        versionName = "1.17"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

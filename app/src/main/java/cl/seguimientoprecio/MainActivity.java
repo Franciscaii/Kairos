@@ -30,6 +30,9 @@ import java.util.regex.*;
 
 public final class MainActivity extends Activity {
     private static final int WARNING = 0xffcf0d32;
+    private static final int HISTORY_CARD_RADIUS = 6;
+    private static final DateTimeFormatter ORIGINAL_PRICE_DATE =
+        DateTimeFormatter.ofPattern("dd/MM/yy", PriceStore.CHILE);
     private static final int[][] THEMES = {
         {0xff18144e, 0xff5e5c84, 0xffeeeffa, 0xff512dd9, 0xff1394df, 0xff08c8c4},
         {0xff282b3d, 0xff565c72, 0xffeff0f5, 0xff34384e, 0xff49516d, 0xff647494},
@@ -677,12 +680,24 @@ public final class MainActivity extends Activity {
             for (PriceStore.Product item : store.products()) {
                 if (filter == 1 && !discounted(item)) continue;
                 LinearLayout tile = card(11);
-                append(tile, productOverview(item, false), 0);
+                View overview = productOverview(item, false);
+                style(overview, shape(SURFACE, 12));
+                overview.setOnClickListener(view -> open(item.url()));
+                overview.setFocusable(true);
+                overview.setScreenReaderFocusable(true);
+                overview.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+                    @Override public void onInitializeAccessibilityNodeInfo(
+                            View view, android.view.accessibility.AccessibilityNodeInfo info) {
+                        super.onInitializeAccessibilityNodeInfo(view, info);
+                        info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(
+                            android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK,
+                            t("Abrir en la tienda", "Open in store")));
+                    }
+                });
+                append(tile, overview, 0);
                 Button delete = button(t("Eliminar", "Delete"), WARNING, Color.WHITE, () -> confirmRemove(item));
-                Button shop = button(t("Ver tienda", "View store"), PAPER, INK, () -> open(item.url()));
-                style(shop, stroke(dark ? 0xff303047 : 0xffe2e4eb, dark ? BORDER : 0xffbfc3d0, 13, 1));
                 Button history = button(t("Ver historial", "View history"), PRIMARY, Color.WHITE, () -> showHistory(item));
-                append(tile, row(7, delete, shop, history), 10);
+                append(tile, row(7, delete, history), 10);
                 append(cards, tile, cards.getChildCount() == 0 ? 0 : 11);
             }
         }
@@ -709,7 +724,7 @@ public final class MainActivity extends Activity {
         if (!history && difference == 0) {
             append(details, text(t("Sin cambios de precio", "No price changes"), 13, MUTED, false), 3);
         }
-        boolean showOriginal = drop || (!history && difference > 0);
+        boolean showOriginal = !history && difference != 0;
         LinearLayout prices = new LinearLayout(this);
         prices.setGravity(Gravity.CENTER_VERTICAL);
         TextView original = text(money(product.initial(), product.currency()), 12, MUTED, false);
@@ -821,25 +836,17 @@ public final class MainActivity extends Activity {
         body.setPadding(dp(15), dp(14), dp(15), dp(18));
         append(historyContent, body, 0);
 
-        LinearLayout info = card(13);
+        LinearLayout info = card(13, HISTORY_CARD_RADIUS);
         append(info, productOverview(product, true), 0);
         append(body, info, 0);
+        append(body, productLinkCard(product.url()), 11);
 
-        LinearLayout initial = new LinearLayout(this);
-        initial.setGravity(Gravity.CENTER_VERTICAL);
-        initial.setPadding(dp(20), dp(13), dp(14), dp(13));
-        android.graphics.drawable.InsetDrawable front =
-            new android.graphics.drawable.InsetDrawable(shape(SURFACE, 20), dp(5), 0, 0, 0);
-        initial.setBackground(new android.graphics.drawable.LayerDrawable(
-            new Drawable[]{shape(THEMES[themeIndex][3], 20), front}));
-        initial.setElevation(dp(1));
-        String initialDate = readings.isEmpty() ? "" : " " + shortDate(readings.get(readings.size() - 1).day());
-        TextView first = text(t("Precio inicial", "Initial price") + initialDate, 12, MUTED, false);
-        LinearLayout.LayoutParams initialLabel = new LinearLayout.LayoutParams(0, -2, 1);
-        initialLabel.rightMargin = dp(5);
-        initial.addView(first, initialLabel);
-        initial.addView(text(money(product.initial(), product.currency()), 24, INK, true));
-        append(body, initial, 11);
+        LinearLayout original = stat(t("Inicial", "Initial"),
+            money(product.initial(), product.currency()), INK);
+        if (!readings.isEmpty()) {
+            LocalDate originalDate = LocalDate.parse(readings.get(readings.size() - 1).day());
+            append(original, text(originalDate.format(ORIGINAL_PRICE_DATE), 12, MUTED, false), 4);
+        }
 
         LocalDate today = LocalDate.parse(PriceStore.today());
         LocalDate since = switch (historyRange) {
@@ -852,6 +859,9 @@ public final class MainActivity extends Activity {
             PriceStore.Reading reading = readings.get(i);
             if (!LocalDate.parse(reading.day()).isBefore(since)) visible.add(reading);
         }
+        String lowest = "—";
+        String averagePrice = "—";
+        String highest = "—";
         if (!visible.isEmpty()) {
             java.math.BigDecimal low = visible.get(0).price();
             java.math.BigDecimal high = low;
@@ -864,15 +874,18 @@ public final class MainActivity extends Activity {
             int decimals = Math.max(0, java.util.Currency.getInstance(product.currency()).getDefaultFractionDigits());
             java.math.BigDecimal average = sum.divide(java.math.BigDecimal.valueOf(visible.size()),
                 decimals, java.math.RoundingMode.HALF_UP);
-            append(body, row(9, stat(t("Más bajo", "Lowest"), money(low, product.currency()), dark ? ACCENT : 0xff087f7b),
-                stat(t("Promedio", "Average"), money(average, product.currency()), INK),
-                stat(t("Más alto", "Highest"), money(high, product.currency()), INK)), 11);
-        } else {
-            append(body, row(9, stat(t("Más bajo", "Lowest"), "—", dark ? ACCENT : 0xff087f7b),
-                stat(t("Promedio", "Average"), "—", INK), stat(t("Más alto", "Highest"), "—", INK)), 11);
+            lowest = money(low, product.currency());
+            averagePrice = money(average, product.currency());
+            highest = money(high, product.currency());
         }
+        LinearLayout statistics = row(6, original, stat(t("Más bajo", "Lowest"), lowest, dark ? ACCENT : 0xff087f7b),
+            stat(t("Promedio", "Average"), averagePrice, INK), stat(t("Más alto", "Highest"), highest, INK));
+        for (int i = 0; i < statistics.getChildCount(); i++) {
+            statistics.getChildAt(i).getLayoutParams().height = ViewGroup.LayoutParams.MATCH_PARENT;
+        }
+        append(body, statistics, 11);
 
-        LinearLayout graph = card(12);
+        LinearLayout graph = card(12, HISTORY_CARD_RADIUS);
         String[] ranges = {t("Semana", "Week"), t("Mes", "Month"), t("Año", "Year")};
         Button[] buttons = new Button[ranges.length];
         for (int i = 0; i < ranges.length; i++) {
@@ -899,8 +912,40 @@ public final class MainActivity extends Activity {
         append(body, graph, 11);
     }
 
+    private LinearLayout productLinkCard(String url) {
+        LinearLayout section = card(14, HISTORY_CARD_RADIUS);
+        int radius = dp(HISTORY_CARD_RADIUS);
+        GradientDrawable surface = shape(SURFACE, 0);
+        surface.setCornerRadii(new float[]{0, 0, radius, radius, radius, radius, 0, 0});
+        Drawable inset = new android.graphics.drawable.InsetDrawable(surface, dp(9), 0, 0, 0);
+        section.setBackground(new android.graphics.drawable.LayerDrawable(
+            new Drawable[]{shape(dark ? ACCENT : PRIMARY, HISTORY_CARD_RADIUS), inset}));
+        section.setPadding(dp(22), dp(14), dp(14), dp(14));
+
+        LinearLayout linkRow = new LinearLayout(this);
+        linkRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout details = column();
+        linkRow.addView(details, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView title = text(t("Enlace del producto", "Product link"), 16, INK, true);
+        title.setAccessibilityHeading(true);
+        append(details, title, 0);
+        TextView address = text(url, 14, MUTED, false);
+        address.setSingleLine(true);
+        address.setEllipsize(TextUtils.TruncateAt.END);
+        append(details, address, 6);
+
+        ImageButton copy = iconButton(R.drawable.ic_copy, INK, shape(Color.TRANSPARENT, HISTORY_CARD_RADIUS),
+            t("Copiar enlace del producto", "Copy product link"), () ->
+            getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText(title.getText(), url)));
+        LinearLayout.LayoutParams copySize = new LinearLayout.LayoutParams(dp(48), dp(48));
+        copySize.leftMargin = dp(8);
+        linkRow.addView(copy, copySize);
+        append(section, linkRow, 0);
+        return section;
+    }
+
     private LinearLayout stat(String label, String value, int color) {
-        LinearLayout box = card(10);
+        LinearLayout box = card(7, HISTORY_CARD_RADIUS);
         append(box, text(label, 12, MUTED, false), 0);
         append(box, text(value, 17, color, true), 4);
         return box;
@@ -918,9 +963,13 @@ public final class MainActivity extends Activity {
     }
 
     private LinearLayout card(int padding) {
+        return card(padding, 24);
+    }
+
+    private LinearLayout card(int padding, int radius) {
         LinearLayout box = column();
         box.setPadding(dp(padding), dp(padding), dp(padding), dp(padding));
-        box.setBackground(shape(SURFACE, 24));
+        box.setBackground(shape(SURFACE, radius));
         box.setElevation(dp(2));
         return box;
     }
@@ -1257,9 +1306,6 @@ public final class MainActivity extends Activity {
         window.setLayout(Math.min(dp(420), Math.round(width * 0.88f)), ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
-    private String shortDate(String value) {
-        return LocalDate.parse(value).format(DateTimeFormatter.ofPattern("dd/MM/yy", PriceStore.CHILE));
-    }
 
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
 
